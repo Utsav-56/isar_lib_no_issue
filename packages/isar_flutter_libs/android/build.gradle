@@ -8,7 +8,7 @@ buildscript {
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.4.2'
+        classpath 'com.android.tools.build:gradle:7.3.1'
     }
 }
 
@@ -22,13 +22,14 @@ rootProject.allprojects {
 apply plugin: 'com.android.library'
 
 android {
-    if (project.android.hasProperty("namespace")) {
-        namespace 'dev.isar.isar_flutter_libs'
-    }
-    
-    compileSdkVersion 33
+    namespace "dev.isar.isar_flutter_libs"
+    compileSdkVersion 30
 
     defaultConfig {
-        minSdkVersion 23
+        minSdkVersion 16
     }
+}
+
+dependencies {
+    implementation "androidx.startup:startup-runtime:1.1.1"
 }
